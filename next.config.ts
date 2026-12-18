@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   experimental: {
-    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
+    turbopackPluginRuntimeStrategy: process.env.VERCEL ? "childProcesses" : "forceWorkerThreads",
   },
   turbopack: {
     rules: {
