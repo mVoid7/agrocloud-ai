@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AgroCloud AI — Cloud-Based Smart Agriculture Intelligence Platform
 
-## Getting Started
+**AgroCloud AI** is a full-stack, cloud-native smart agriculture SaaS platform built for Indian farmers using **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Supabase (PostgreSQL + Auth + Storage + RLS)**, **Open-Meteo**, **Recharts**, and **Leaflet**.
 
-First, run the development server:
+---
+
+## Key Features
+
+1. **Authentication & Farmer Profile**: Email/password registration, login, logout, password reset, Row-Level Security (RLS) user isolation, and an instant **Demo Farmer Account** (`demo.farmer@agrocloud.ai`).
+2. **Agricultural Command Center Dashboard**: Real-time KPIs, Recharts analytics (monthly/category expenses, crop distribution, sensor trends, 7-day weather outlook), irrigation advisory, and activity timeline.
+3. **Farm, Field, Crop & Profitability Management**: Multi-farm/field CRUD, crop lifecycle timelines & growth stages, activity logging, 7-category expense ledger, and automatic `Estimated Profit = Estimated Revenue - Total Expenses`.
+4. **Virtual IoT Smart Monitoring**: Simulated sensors (Soil Moisture, Soil Temp, Air Temp, Humidity, Rainfall, Light Intensity), start/stop simulation, manual entry, CSV upload with validation, and automatic threshold alerting.
+5. **Weather & Smart Irrigation Intelligence**: Live Open-Meteo API integration with transparent rule-based irrigation recommendations.
+6. **AI Farm Intelligence Center**:
+   - Conversational AI Farm Assistant (configurable OpenAI-compatible API + built-in rule-based fallback).
+   - Transparent Rule-Based Crop Recommendation Engine.
+   - Crop Leaf Disease Diagnosis (external model API or clearly labeled Demo Reference Mode with expert disclaimer).
+   - Formula-Based Yield & Revenue Estimation.
+7. **Mandi Intelligence & Market Analytics**: Seeded Karnataka APMC markets (Bengaluru, Mysuru, Hubballi, Davanagere, Tumakuru), net selling price calculator (`Market Price - Transport Cost`), and best-market recommendation.
+8. **Digital Farm Twin & Farm Simulator**: Interactive Leaflet + OpenStreetMap field twin with illustrative NDVI-style health overlay + interactive what-if farm simulator.
+9. **Multilingual Support**: Real-time UI switching across **English**, **Kannada (ಕನ್ನಡ)**, **Hindi (हिन्दी)**, **Tamil (தமிழ்)**, and **Telugu (తెలుగు)**.
+
+---
+
+## Quick Start (Local Demonstration)
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. (Optional) Configure .env.local from .env.example for Supabase & AI API
+# If .env.local is not set, AgroCloud AI automatically runs in persistent Local Demo Mode!
+cp .env.example .env.local
+
+# 3. Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` and click **"Launch Demo Farmer Dashboard"** (or go to `/login` -> **Launch Demo Farmer Dashboard**).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo Credentials / Mode
+- **Demo Farmer**: Ramesh Gowda (`demo.farmer@agrocloud.ai`) — accessible in 1 click via **"Launch Demo Farmer Dashboard"** on `/login` or `/`.
+- **Reset Demo Data**: Click **"Reset Demo Data"** in the dashboard sidebar at any time to restore the initial seeded dataset.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Supabase Cloud Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor** and run `supabase/migrations/0001_agrocloud_schema.sql`.
+3. Run `supabase/seed.sql` to populate reference crops and demonstration mandi prices.
+4. Copy `.env.example` to `.env.local` and set:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-side only)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts & Verification
 
-## Deploy on Vercel
+```bash
+# Run unit & engine tests
+npx vitest run
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Production build check
+npm run build
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Lint check
+npm run lint
+```
+
+For full **API Documentation**, **Database Schema**, **ER Diagram**, **System Architecture**, **Data Flow Diagram**, **Use Case Diagram**, and **Limitations**, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
